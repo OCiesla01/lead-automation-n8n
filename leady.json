@@ -1,0 +1,10 @@
+[
+  {"imie": "Marek Nowak", "telefon": "500 100 201", "email": "marek.nowak@example.com", "usluga": "pompa ciepła", "miasto": "Gliwice", "wiadomosc": "Dzień dobry, buduję dom 140 m2, stan surowy zamknięty. Szukam wykonawcy pompy ciepła z montażem na marzec. Proszę o kontakt po 16."},
+  {"imie": "  anna KRAWCZYK ", "telefon": "+48 500-100-202", "email": "ANNA.K@EXAMPLE.COM ", "usluga": "klimatyzacja", "miasto": "katowice", "wiadomosc": "Ile kosztuje klimatyzacja do mieszkania 55 m2? Dwa pokoje."},
+  {"imie": "Piotr", "telefon": "", "email": "piotr@example.com", "usluga": "dach", "miasto": "Tychy", "wiadomosc": "Pilne! Po wichurze zerwało część blachy, leje się do środka. Potrzebuję kogoś na jutro."},
+  {"imie": "Karolina Wiśniewska", "telefon": "500100204", "email": "", "usluga": "remont łazienki", "miasto": "Zabrze", "wiadomosc": "Planuję generalny remont łazienki 6 m2 na wiosnę. Budżet około 35 tys. Czy robią Państwo też projekt?"},
+  {"imie": "SEO Expert", "telefon": "500 100 205", "email": "promo@example.net", "usluga": "inne", "miasto": "", "wiadomosc": "Pozycjonowanie Twojej strony w Google od 199 zł! Sprawdź naszą ofertę i zwiększ sprzedaż już dziś."},
+  {"imie": "Tomasz Zając", "telefon": "500 100 206", "email": "t.zajac@example.com", "usluga": "pompa ciepła", "miasto": "Gdańsk", "wiadomosc": "Interesuje mnie wymiana pieca gazowego na pompę ciepła w domu z lat 90. Kiedy mogliby Państwo przyjechać na wycenę?"},
+  {"imie": "Ewa", "telefon": "500 100 207", "email": "ewa@example.com", "usluga": "okna", "miasto": "Chorzów", "wiadomosc": "tylko pytam o cene 1 okna"},
+  {"imie": "Jan Kubiak", "telefon": "500 100 208", "email": "jan.kubiak@example.com", "usluga": "klimatyzacja", "miasto": "Ruda Śląska", "wiadomosc": "Prowadzę gabinet stomatologiczny, 4 pomieszczenia. Potrzebuję klimatyzacji z montażem przed latem, faktura VAT."}
+]

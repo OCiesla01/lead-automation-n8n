@@ -1,0 +1,169 @@
+{
+  "name": "Demo - błędy",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "74fca25d-85d6-49f1-bd6e-1c46c17b7275",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "odbiorca@example.com",
+        "subject": "BŁĄD w obsłudze leada",
+        "message": "=<div style=\"font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:600px\">\n\n  <p style=\"font-size:17px;color:#c0392b\"><b>Błąd w obsłudze leada</b></p>\n\n  <p>\n    <b>Workflow:</b> {{ $('Error Trigger').first().json.workflow?.name }}<br>\n    <b>Węzeł:</b> {{ $('Error Trigger').first().json.execution?.lastNodeExecuted }}<br>\n    <b>Błąd:</b> {{ $('Error Trigger').first().json.execution?.error?.message }}<br>\n    <b>Link do wykonania:</b> <a href=\"{{ $('Error Trigger').first().json.execution?.url }}\">otwórz w n8n</a>\n  </p>\n\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        -144
+      ],
+      "id": "fdb7ee79-472d-4b35-9507-5e81fac4c4f3",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "chatId": "TWOJ_CHAT_ID",
+        "text": "={{ (() => {\n  const b = $('Error Trigger').first().json;\n  const e = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n  return [\n    '<b>BŁĄD w obsłudze leada</b>',\n    '<b>Workflow:</b> ' + e(b.workflow?.name),\n    '<b>Węzeł:</b> ' + e(b.execution?.lastNodeExecuted),\n    '<b>Błąd:</b> ' + e(String(b.execution?.error?.message ?? '').slice(0, 500)),\n  ].join('\\n');\n})() }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        128
+      ],
+      "id": "77354083-6a53-497a-a202-64c34e06c0f3",
+      "name": "Send a text message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63c0e2ac-3b47-452d-a488-fa446e611f75",
+              "name": "kanal",
+              "value": "email",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "66dcc1e9-490c-490f-8742-a0bf99dee3ea",
+      "name": "Ustawienia"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.kanal }}",
+                    "rightValue": "email",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ccc4952c-e693-49fe-9afe-5e6d2e148c6d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "email"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "4f1b74f7-cc97-48b7-9f0a-f5087c193b50",
+      "name": "Wybierz kanał"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Ustawienia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "Ustawienia": {
+      "main": [
+        [
+          {
+            "node": "Wybierz kanał",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wybierz kanał": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": []
+}

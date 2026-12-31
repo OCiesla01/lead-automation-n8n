@@ -1,0 +1,693 @@
+{
+  "name": "Demo - obsługa leadów",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "18a01bbc-694c-4776-9c9f-2d518a009001",
+      "name": "Nowy lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cdde3a23-9c83-46ce-a81a-c9f8ab5fdabb",
+              "name": "id_leada",
+              "value": "={{ $now.toFormat('yyyyMMdd') + '-' + Math.random().toString(36).slice(2, 10) }}",
+              "type": "string"
+            },
+            {
+              "id": "44e54464-8f3e-4e9d-8186-0020e9ea30e3",
+              "name": "imie",
+              "value": "={{ ($json.body.imie ?? '').trim().toLowerCase().replace(/(^|[\\s-])\\p{L}/gu, m => m.toUpperCase()) }}",
+              "type": "string"
+            },
+            {
+              "id": "096ab835-6066-4f04-944d-7781dfbb5673",
+              "name": "telefon",
+              "value": "={{ ($json.body.telefon ?? '').replace(/[\\s-]/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "11cab94e-ed3e-4ad7-9c6f-99dfba0da2a8",
+              "name": "email",
+              "value": "={{ ($json.body.email ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "e0e5a0a6-1a42-4d1f-a5ae-ecaeeff244c7",
+              "name": "usluga",
+              "value": "={{ $json.body.usluga ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "61cf0da0-2d25-44ca-860f-65949860ac2c",
+              "name": "miasto",
+              "value": "={{ ($json.body.miasto ?? '').trim().toLowerCase().replace(/(^|[\\s-])\\p{L}/gu, m => m.toUpperCase()) }}",
+              "type": "string"
+            },
+            {
+              "id": "611e83cd-8770-4c1c-aee5-4a561ef5000c",
+              "name": "wiadomosc",
+              "value": "={{ $json.body.wiadomosc ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "e50527c3-c754-4a39-a8a3-12f9f60b6b26",
+              "name": "odebrano",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm:ss') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "14606547-507d-4933-a69a-4f3677b1c9a3",
+      "name": "Uporządkuj dane"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "TWOJ_ARKUSZ_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_leada",
+              "displayName": "id_leada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "imie",
+              "displayName": "imie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefon",
+              "displayName": "telefon",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "usluga",
+              "displayName": "usluga",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "miasto",
+              "displayName": "miasto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wiadomosc",
+              "displayName": "wiadomosc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "odebrano",
+              "displayName": "odebrano",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ocena_ai",
+              "displayName": "ocena_ai",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pilnosc",
+              "displayName": "pilnosc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "powod_ai",
+              "displayName": "powod_ai",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "streszczenie",
+              "displayName": "streszczenie",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "szkic_odpowiedzi",
+              "displayName": "szkic_odpowiedzi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ocena_klienta",
+              "displayName": "ocena_klienta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "uwagi",
+              "displayName": "uwagi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "useAppend": true
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "292d078f-5385-4093-af62-c34a6ca8a987",
+      "name": "Dodaj dane leada do arkusza"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Jesteś asystentem firmy instalacyjnej. Oceniasz zapytania z formularza reklamowego i przygotowujesz szkic odpowiedzi dla wykonawcy.\n\nDzisiejsza data: {{ $now.toFormat('yyyy-MM-dd') }}\n\nFIRMA (dane demo):\n- Nazwa: TermoDom Śląsk\n- Usługi: pompy ciepła, klimatyzacja\n- Obszar działania: województwo śląskie\n\nZAPYTANIE:\nImię: {{ $json.imie }}\nUsługa: {{ $json.usluga }}\nMiasto: {{ $json.miasto }}\nWiadomość: {{ $json.wiadomosc }}\n\nOCENA (pole ocena_ai, dokładnie jedna z wartości):\n- \"dobry\": usługa z oferty, miasto w obszarze działania, konkretna potrzeba\n- \"sredni\": usługa i obszar pasują, ale zapytanie jest ogólne (np. samo pytanie o cenę), brak terminu i brak deklaracji, że klient chce zamówić\n- \"poza_oferta\": usługa, której firma nie wykonuje, albo miasto poza obszarem\n- \"spam\": reklama, oferta współpracy, treść bez związku z usługami\n\nPILNOŚĆ (pole pilnosc, dokładnie jedna z wartości). Sprawdzaj reguły po kolei i wybierz pierwszą, która pasuje:\n- \"wysoka\": klient podaje termin realizacji przypadający w ciągu najbliższych 4 miesięcy, albo pisze o awarii, albo używa słów typu \"pilne\", \"jak najszybciej\", \"od zaraz\"\n- \"srednia\": klient opisuje konkretną potrzebę, ale termin jest dalszy niż 4 miesiące albo nie został podany\n- \"niska\": klient tylko pyta o cenę lub orientuje się w ofercie, bez terminu i bez deklaracji zamówienia; także każdy lead z oceną \"spam\"\nPilność oceniaj niezależnie od tego, czy usługa jest w ofercie firmy.\n\nUZASADNIENIE (pole powod_ai): jedno krótkie zdanie, dlaczego taka ocena.\n\nSTRESZCZENIE (pole streszczenie): jedno zdanie dla wykonawcy: kto, czego potrzebuje, na kiedy. Jeśli klient nie podał terminu, napisz to wprost.\n\nSZKIC ODPOWIEDZI (pole szkic_odpowiedzi): wiadomość do klienta w imieniu firmy TermoDom Śląsk.\n\nDla ocen \"poza_oferta\" i \"spam\" zwróć pusty tekst. Nie pisz wtedy żadnego wyjaśnienia.\n\nDla ocen \"dobry\" i \"sredni\" zawsze trzymaj się dokładnie tego układu:\n\nDzień dobry, [Panie/Pani + imię w wołaczu],\n\n[2-3 zdania: podziękowanie i nawiązanie do zapytania, jedno lub dwa pytania potrzebne do wyceny, propozycja rozmowy telefonicznej]\n\nPozdrawiamy,\nZespół TermoDom Śląsk\n\nZasady treści szkicu:\n- Między powitaniem, treścią i podpisem zostaw pustą linię.\n- Nie potwierdzaj, że termin klienta jest możliwy. Nie deklaruj, że firma podejmie się zlecenia.\n- Nie podawaj cen, terminów ani dostępności.\n- Możesz nawiązać do pory kontaktu, którą klient sam wskazał.\n\nOceniaj tylko na podstawie treści zapytania. Niczego nie dopowiadaj.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        448,
+        0
+      ],
+      "id": "83f978b0-bad9-4023-9eb5-81f533d72a1c",
+      "name": "Basic LLM Chain",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-5-5",
+          "mode": "list"
+        },
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        448,
+        208
+      ],
+      "id": "c78619a6-ba7c-4e97-ab7c-68fd22107de3",
+      "name": "LLM Model - Claude Haiku 5.5"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"ocena_ai\": \"dobry\",\n  \"pilnosc\": \"wysoka\",\n  \"powod_ai\": \"Jedno zdanie uzasadnienia\",\n  \"streszczenie\": \"Jedno zdanie: kto, czego potrzebuje, kiedy\",\n  \"szkic_odpowiedzi\": \"Treść wiadomości do klienta albo pusty tekst\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        208
+      ],
+      "id": "a3df55fc-f627-4107-897e-a32e44e8537a",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a157775a-16dc-479b-b751-ed6721dca64e",
+              "name": "id_leada",
+              "value": "={{ $('Uporządkuj dane').item.json.id_leada }}",
+              "type": "string"
+            },
+            {
+              "id": "a91a7407-f8c8-4510-8f2a-b5d4e7f297e7",
+              "name": "imie",
+              "value": "={{ $('Uporządkuj dane').item.json.imie }}",
+              "type": "string"
+            },
+            {
+              "id": "08ed24c1-2638-40e0-b56c-f6f66cf589cb",
+              "name": "telefon",
+              "value": "={{ $('Uporządkuj dane').item.json.telefon }}",
+              "type": "string"
+            },
+            {
+              "id": "795c89d2-4db1-4939-8c66-ceec3a86a39e",
+              "name": "email",
+              "value": "={{ $('Uporządkuj dane').item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "136a70b9-28a5-499a-8232-8f39c1d9ee4a",
+              "name": "usluga",
+              "value": "={{ $('Uporządkuj dane').item.json.usluga }}",
+              "type": "string"
+            },
+            {
+              "id": "5a1cc779-ca4e-4f97-876e-cca76ed20103",
+              "name": "miasto",
+              "value": "={{ $('Uporządkuj dane').item.json.miasto }}",
+              "type": "string"
+            },
+            {
+              "id": "3aa8ca43-45fb-4a50-aacc-8d900563c584",
+              "name": "wiadomosc",
+              "value": "={{ $('Uporządkuj dane').item.json.wiadomosc }}",
+              "type": "string"
+            },
+            {
+              "id": "bd599c10-d960-46d5-ae78-ca794bc42e4a",
+              "name": "odebrano",
+              "value": "={{ $('Uporządkuj dane').item.json.odebrano }}",
+              "type": "string"
+            },
+            {
+              "id": "c915ab86-a19c-4ab7-a610-e0a8a92c0c36",
+              "name": "ocena_ai",
+              "value": "={{ $json.output?.ocena_ai ?? 'brak_oceny' }}",
+              "type": "string"
+            },
+            {
+              "id": "66d0d4c6-5136-4870-a355-e31e03535ed9",
+              "name": "pilnosc",
+              "value": "={{ $json.output?.pilnosc ?? 'nieznana' }}",
+              "type": "string"
+            },
+            {
+              "id": "2c0c9cb9-f256-40fa-93f1-ec118e587955",
+              "name": "powod_ai",
+              "value": "={{ $json.output?.powod_ai ?? 'Model AI nie odpowiedział, oceń leada ręcznie' }}",
+              "type": "string"
+            },
+            {
+              "id": "de6e1650-1c62-4a70-a143-696615460330",
+              "name": "streszczenie",
+              "value": "={{ $json.output?.streszczenie ?? 'Nowy lead bez oceny AI' }}",
+              "type": "string"
+            },
+            {
+              "id": "e152c287-2416-4c31-9386-ca3dd308cc80",
+              "name": "szkic_odpowiedzi",
+              "value": "={{ ['dobry', 'sredni'].includes($json.output?.ocena_ai) ? $json.output.szkic_odpowiedzi : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        800,
+        0
+      ],
+      "id": "ea13ab19-15be-41e4-a984-a147d16f35d8",
+      "name": "Połącz dane"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5ae26df4-e94a-4bd6-81b6-5b7fda4a6ded",
+              "leftValue": "={{ $('Połącz dane').item.json.ocena_ai }}",
+              "rightValue": "dobry",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "fcda5ebd-17a8-452f-83c4-2cc4493c93c1",
+              "leftValue": "={{ $('Połącz dane').item.json.ocena_ai }}",
+              "rightValue": "sredni",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "940765af-6d55-4df5-b445-d30ab57a296f",
+              "leftValue": "={{ $('Połącz dane').item.json.ocena_ai }}",
+              "rightValue": "brak_oceny",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "65d14516-2f9f-4bf0-a9f3-31ca498444d9",
+      "name": "Czy powiadomić"
+    },
+    {
+      "parameters": {
+        "sendTo": "=odbiorca@example.com",
+        "subject": "=[{{ ({wysoka:'WYSOKA', srednia:'ŚREDNIA', niska:'NISKA'})[$('Połącz dane').item.json.pilnosc] ?? $('Połącz dane').item.json.pilnosc.toUpperCase() }}] Nowy lead: {{ $('Połącz dane').item.json.usluga }}, {{ $('Połącz dane').item.json.miasto }}",
+        "message": "=<div style=\"font-family:Arial,sans-serif;font-size:15px;color:#222;max-width:600px\">\n\n  <p style=\"font-size:17px\"><b>{{ $('Połącz dane').item.json.streszczenie }}</b></p>\n\n  <p>\n    Pilność:\n    <b style=\"color:{{ $('Połącz dane').item.json.pilnosc === 'wysoka' ? '#c0392b' : '#222' }}\">\n      {{ ({wysoka:'WYSOKA', srednia:'ŚREDNIA', niska:'NISKA'})[$('Połącz dane').item.json.pilnosc] ?? $('Połącz dane').item.json.pilnosc.toUpperCase() }}\n    </b>\n    &nbsp;|&nbsp; Ocena: <b>{{ ({dobry:'DOBRY', sredni:'ŚREDNI', poza_oferta:'POZA OFERTĄ', spam:'SPAM'})[$('Połącz dane').item.json.ocena_ai] ?? $('Połącz dane').item.json.ocena_ai.toUpperCase() }}</b>\n    <br><br>{{ $('Połącz dane').item.json.powod_ai }}\n  </p>\n\n <p>\n    <b>Wiadomość klienta</b><br>\n    {{ $('Połącz dane').item.json.wiadomosc.replace(/\\n/g, '<br>') }}\n  </p>\n\n  <p>\n    <b>Kontakt</b><br>\n    <b>Imię</b>: {{ $('Połącz dane').item.json.imie }}<br>\n    <b>Telefon</b>: {{ $('Połącz dane').item.json.telefon || 'brak' }}<br>\n    <b>E-mail</b>: {{ $('Połącz dane').item.json.email || 'brak' }}\n  </p>\n\n  <div style=\"background:#f3f6f9;border-left:4px solid #2c7be5;padding:10px 14px\">\n    <b>Szkic odpowiedzi</b> <span style=\"color:#777\">(sprawdź przed wysłaniem)</span><br>\n    {{ $('Połącz dane').item.json.szkic_odpowiedzi.replace(/\\n/g, '<br>') }}\n  </div>\n\n<p style=\"margin-top:18px\">\n    <b>Jak oceniasz tego leada?</b><br><br>\n    <a href=\"http://localhost:5678/webhook/ocena?id={{ $('Połącz dane').item.json.id_leada }}&ocena=dobry\"\n       style=\"display:inline-block;background:#2e9e5b;color:#ffffff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:bold\">Dobry</a>\n    &nbsp;\n    <a href=\"http://localhost:5678/webhook/ocena?id={{ $('Połącz dane').item.json.id_leada }}&ocena=slaby\"\n       style=\"display:inline-block;background:#c0392b;color:#ffffff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:bold\">Słaby</a>\n  </p>\n\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1904,
+        -128
+      ],
+      "id": "d3bab3c9-b857-4cca-af08-64ec9bd28f24",
+      "name": "Send a message",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "chatId": "TWOJ_CHAT_ID",
+        "text": "={{ (() => {   const d = $('Połącz dane').item.json;   const e = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');   const pilnosc = { wysoka: 'WYSOKA', srednia: 'ŚREDNIA', niska: 'NISKA' };   const ocena = { dobry: 'DOBRY', sredni: 'ŚREDNI' };   return [     '<b>[' + (pilnosc[d.pilnosc] ?? e(d.pilnosc)) + '] ' + e(d.usluga) + ', ' + e(d.miasto) + '</b>',     e(d.streszczenie),     '',     '<b>Ocena:</b> ' + (ocena[d.ocena_ai] ?? e(d.ocena_ai)),     e(d.powod_ai),     '',     '<b>Imię:</b> ' + e(d.imie),     '<b>Telefon:</b> ' + (e(d.telefon) || 'brak'),     '<b>E-mail:</b> ' + (e(d.email) || 'brak'),     '',     '<b>Wiadomość klienta</b>',     e(String(d.wiadomosc ?? '').slice(0, 1000)),     '',     '<b>Szkic odpowiedzi</b> (sprawdź przed wysłaniem)',     '<pre>' + e(d.szkic_odpowiedzi) + '</pre>',   ].join('\\n'); })() }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1904,
+        96
+      ],
+      "id": "68c899f3-e6c6-4dea-96f7-a20935c4f1c2",
+      "name": "Send a text message",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "63c0e2ac-3b47-452d-a488-fa446e611f75",
+              "name": "kanal",
+              "value": "email",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1488,
+        -16
+      ],
+      "id": "15765e86-b469-4cdc-8164-fa051c4d1e40",
+      "name": "Ustawienia"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.kanal }}",
+                    "rightValue": "email",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "ccc4952c-e693-49fe-9afe-5e6d2e148c6d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "email"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        1664,
+        -16
+      ],
+      "id": "9a972cee-f397-47af-9e95-f05b56604930",
+      "name": "Wybierz kanał"
+    }
+  ],
+  "connections": {
+    "Nowy lead": {
+      "main": [
+        [
+          {
+            "node": "Uporządkuj dane",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uporządkuj dane": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Połącz dane",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM Model - Claude Haiku 5.5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Połącz dane": {
+      "main": [
+        [
+          {
+            "node": "Dodaj dane leada do arkusza",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dodaj dane leada do arkusza": {
+      "main": [
+        [
+          {
+            "node": "Czy powiadomić",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Czy powiadomić": {
+      "main": [
+        [
+          {
+            "node": "Ustawienia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ustawienia": {
+      "main": [
+        [
+          {
+            "node": "Wybierz kanał",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wybierz kanał": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "nodeGroups": []
+}
